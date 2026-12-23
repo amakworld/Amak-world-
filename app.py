@@ -1,6 +1,38 @@
-amakworld
-Amak-world-
-Navigation du dépôt
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="AMAK WORLD",
+    page_icon="🌍",
+    layout="wide"
+)
+
+st.title("🌍 AMAK WORLD")
+st.subheader("Le réseau créé à Yaoundé pour le monde entier")
+
+st.divider()
+
+st.header("Bienvenue sur AMAK WORLD 👋")
+
+nom = st.text_input("Quel est ton nom ?")
+
+if nom:
+    st.success(f"Bienvenue {nom} !")
+
+st.subheader("Créer une publication")
+
+publication = st.text_area("Que souhaites-tu partager avec le monde ?")
+
+if st.button("Publier"):
+    if publication.strip():
+        st.write("👤", nom if nom else "Membre AMAK WORLD")
+        st.info(publication)
+    else:
+        st.warning("Écris quelque chose avant de publier.")
+
+st.divider()
+st.caption("© 2026 AMAK WORLD - Tous droits réservés")
+
 Code
 Problèmes
 Amak-world-
